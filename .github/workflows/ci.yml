@@ -3,8 +3,11 @@ name: CI
 # Add-on CI (WOOW pipeline component-updates/396, Q600): config.yaml check, a build for each shipped
 # architecture (amd64 for the Intel machines, aarch64 for the H618 boards), and a start smoke test of the amd64
 # image (and of the published da-anda image Home Assistant installs) under the App Store's mock Supervisor:
-# its log up to the end of the start must have no error line, and the upgrade-check hooks must pass. No real
-# Supervisor runs.
+# its log up to the end of the start must have no error line, and the upgrade-check hooks must pass. The smoke
+# hook (knxd/upgrade-check/smoke) checks knxd's behaviour, not only that it started: two clients on tcp 6720 open
+# group connections and a group write from one reaches the other, and on udp 3671 a KNXnet/IP description request
+# and a tunnelling connect/disconnect are answered. No real Supervisor runs. host_network: true, so addon_smoke.py
+# refuses to run the smoke test outside a GitHub-hosted runner.
 #
 # This workflow only adds checks. release.yml keeps the Store gates and the required checks
 # ("Validate and build knxd (amd64)", "Upgrade comparison / compare"); nothing here renames or replaces them.
